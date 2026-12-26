@@ -1,0 +1,15 @@
+[package]
+name = "blackout_city"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bevy = { version = "=0.20.1", features = ["android-native-activity"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
