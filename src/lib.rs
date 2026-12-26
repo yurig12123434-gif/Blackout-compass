@@ -19,13 +19,13 @@ enum Kind { Door(usize), Switch(u8), Info(&'static str) }
 #[derive(Component)] struct Decor;
 #[derive(Component)] struct Hud;
 #[derive(Component)] struct Btn(usize);
-
 #[bevy_main]
+   fn main() {
     unsafe { std::env::set_var("WGPU_BACKEND", "gl"); }
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window { mode: WindowMode::BorderlessFullscreen(MonitorSelection::Primary), ..default() }),
-            ..default()
+            ..default() }),
         }))
         .insert_resource(ClearColor(Color::srgb(0.85, 0.62, 0.45)))
         .insert_resource(Quality(2))
